@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace PhpMcp\Client;
 
-use Deprecated;
 use PhpMcp\Client\Exception\ConfigurationException;
 use PhpMcp\Client\Factory\MessageIdGenerator;
 use PhpMcp\Client\Factory\TransportFactory; // Added use
