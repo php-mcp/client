@@ -12,8 +12,9 @@
         "react/event-loop": "^1.5",
         "react/http": "^1.11",
         "react/promise": "^3.2",
-        "react/stream": "^1.4"
-    },
+        "react/stream": "^1.4",
+	    "ext-pcntl": "*"
+	},
     "require-dev": {
         "pestphp/pest": "^2.3 || ^3.0",
         "mockery/mockery": "^1.6",

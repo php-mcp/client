@@ -35,8 +35,9 @@ class ClientConfig
      * @param  LoggerInterface|null  $logger  Optional PSR-3 logger. Defaults to NullLogger.
      * @param  CacheInterface|null  $cache  Optional PSR-16 cache for definition caching.
      * @param  EventDispatcherInterface|null  $eventDispatcher  Optional PSR-14 dispatcher for notifications.
-     * @param  LoopInterface  $loop  The ReactPHP event loop instance.
+     * @param  LoopInterface|null  $loop  The ReactPHP event loop instance.
      * @param  int  $definitionCacheTtl  TTL for cached definitions (tools, resources etc.) in seconds.
+     * @param MessageIdGenerator|null $idGenerator Optional message ID generator.
      */
     public function __construct(
         public readonly string $name,
