@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PhpMcp\Client;
 
+use PhpMcp\Client\Contracts\MessageIdGeneratorInterface;
 use PhpMcp\Client\Factory\MessageIdGenerator;
 use PhpMcp\Client\Model\Capabilities as ClientCapabilities;
 use Psr\EventDispatcher\EventDispatcherInterface;
@@ -26,7 +27,7 @@ class ClientConfig
 
     public LoopInterface $loop;
 
-    public readonly MessageIdGenerator $idGenerator;
+    public readonly MessageIdGeneratorInterface $idGenerator;
 
     /**
      * @param  string  $name  The name of this client application.
@@ -35,8 +36,9 @@ class ClientConfig
      * @param  LoggerInterface|null  $logger  Optional PSR-3 logger. Defaults to NullLogger.
      * @param  CacheInterface|null  $cache  Optional PSR-16 cache for definition caching.
      * @param  EventDispatcherInterface|null  $eventDispatcher  Optional PSR-14 dispatcher for notifications.
-     * @param  LoopInterface  $loop  The ReactPHP event loop instance.
+     * @param  LoopInterface|null  $loop  The ReactPHP event loop instance.
      * @param  int  $definitionCacheTtl  TTL for cached definitions (tools, resources etc.) in seconds.
+     * @param MessageIdGeneratorInterface|null $idGenerator Optional message ID generator.
      */
     public function __construct(
         public readonly string $name,
@@ -47,7 +49,7 @@ class ClientConfig
         ?EventDispatcherInterface $eventDispatcher = null,
         ?LoopInterface $loop = null,
         public int $definitionCacheTtl = 3600,
-        ?MessageIdGenerator $idGenerator = null,
+        ?MessageIdGeneratorInterface $idGenerator = null,
     ) {
         $this->logger = $logger ?? new NullLogger;
         $this->cache = $cache;

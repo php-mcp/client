@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace PhpMcp\Client;
 
-use Deprecated;
+use PhpMcp\Client\Contracts\MessageIdGeneratorInterface;
 use PhpMcp\Client\Exception\ConfigurationException;
-use PhpMcp\Client\Factory\MessageIdGenerator;
 use PhpMcp\Client\Factory\TransportFactory; // Added use
 use PhpMcp\Client\Model\Capabilities as ClientCapabilities;
 use Psr\EventDispatcher\EventDispatcherInterface;
@@ -34,7 +33,7 @@ class ClientBuilder
 
     protected ?EventDispatcherInterface $eventDispatcher = null;
 
-    protected ?MessageIdGenerator $idGenerator = null;
+    protected ?MessageIdGeneratorInterface $idGenerator = null;
 
     protected ?LoopInterface $loop = null;
 
@@ -104,7 +103,7 @@ class ClientBuilder
         return $this;
     }
 
-    public function withIdGenerator(MessageIdGenerator $generator): self
+    public function withIdGenerator(MessageIdGeneratorInterface $generator): self
     {
         $this->idGenerator = $generator;
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace PhpMcp\Client\JsonRpc;
 
-use Psy\Readline\Hoa\ProtocolException;
+use PhpMcp\Client\Exception\ProtocolException;
 
 class Error
 {
