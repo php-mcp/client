@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace PhpMcp\Client\Factory;
 
+use PhpMcp\Client\Contracts\MessageIdGeneratorInterface;
+
 /**
  * Generates unique IDs for JSON-RPC requests.
  */
-class MessageIdGenerator
+class MessageIdGenerator implements MessageIdGeneratorInterface
 {
     private int $counter = 0;
 

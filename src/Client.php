@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PhpMcp\Client;
 
 use PhpMcp\Client\Cache\DefinitionCache;
+use PhpMcp\Client\Contracts\MessageIdGeneratorInterface;
 use PhpMcp\Client\Contracts\TransportInterface;
 use PhpMcp\Client\Enum\ConnectionStatus;
 use PhpMcp\Client\Exception\ConfigurationException;
@@ -15,7 +16,6 @@ use PhpMcp\Client\Exception\RequestException;
 use PhpMcp\Client\Exception\TimeoutException;
 use PhpMcp\Client\Exception\TransportException;
 use PhpMcp\Client\Exception\UnsupportedCapabilityException;
-use PhpMcp\Client\Factory\MessageIdGenerator;
 use PhpMcp\Client\Factory\TransportFactory;
 use PhpMcp\Client\JsonRpc\Message;
 use PhpMcp\Client\JsonRpc\Notification;
@@ -58,7 +58,7 @@ class Client
 
     protected readonly LoopInterface $loop;
 
-    protected readonly MessageIdGenerator $idGenerator;
+    protected readonly MessageIdGeneratorInterface $idGenerator;
 
     protected readonly TransportFactory $transportFactory;
 
