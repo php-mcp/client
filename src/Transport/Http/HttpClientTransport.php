@@ -125,20 +125,25 @@ class HttpClientTransport implements LoggerAwareInterface, TransportInterface
 
                 $this->sseStream->on('data', function ($chunk) use (&$buffer) {
                     $buffer .= $chunk;
-                    while (($pos = strpos($buffer, "\n\n")) !== false) {
-                        $eventBlock = substr($buffer, 0, $pos);
-                        $buffer = substr($buffer, $pos + 2);
+                    // normalizing for Linux (\n) and Windows (\r\n)
+                    $normalizedBuffer = str_replace("\r\n", "\n", $buffer);
+
+                    while (($pos = strpos($normalizedBuffer, "\n\n")) !== false) {
+                        $eventBlock = substr($normalizedBuffer, 0, $pos);
+                        $buffer = substr($normalizedBuffer, $pos + 2);
+                        $normalizedBuffer = $buffer;
 
                         $event = 'message';
                         $data = '';
                         $id = null;
 
                         foreach (explode("\n", $eventBlock) as $line) {
+                            $line = trim($line, "\r"); // remove single \r
+
                             if (str_starts_with($line, 'event:')) {
                                 $event = trim(substr($line, 6));
                             } elseif (str_starts_with($line, 'data:')) {
-                                // TODO: Handle multi-line data
-                                $data .= trim(substr($line, 5));
+                                $data .= ($data === '' ? '' : "\n") . ltrim(substr($line, 5), ' ');
                             } elseif (str_starts_with($line, 'id:')) {
                                 $id = trim(substr($line, 3));
                             }
